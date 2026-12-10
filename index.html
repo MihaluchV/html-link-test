@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HTML. Гіперпосилання — веб-студія «Гіперлінк»</title>
+<style>
+:root{--bg:#eef1f8;--c:#fff;--t:#172033;--m:#5b6478;--a:#4f46e5;--a2:#06b6d4;--ok:#16a34a;--no:#dc2626;--wa:#d97706;--b:#d8ddea;--cd:#f5f6fb;--tg:#7c3aed;--at:#b45309;--vl:#047857}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1320;--c:#181d2e;--t:#e8ecf6;--m:#98a2b9;--a:#818cf8;--a2:#22d3ee;--ok:#4ade80;--no:#f87171;--wa:#fbbf24;--b:#2c3450;--cd:#11162a;--tg:#c4b5fd;--at:#fcd34d;--vl:#6ee7b7}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+main{max-width:820px;margin:0 auto;padding:14px}
+.card{background:var(--c);border:1px solid var(--b);border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 4px 18px rgba(20,30,70,.06)}
+h1{font-size:24px;margin:0 0 6px}h2{font-size:19px;margin:0}.m{color:var(--m);font-size:14px}
+.hero{background:linear-gradient(120deg,#4f46e5,#06b6d4);color:#fff;border:0}.hero .m{color:#e3e8ff}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:linear-gradient(120deg,#4f46e5,#06b6d4);color:#fff;border-radius:16px;padding:12px 16px;margin-bottom:10px}
+.hd .b1{font-weight:700;font-size:17px}.hd .m2{font-size:13px;opacity:.9}.hd .who{font-size:14px;background:rgba(255,255,255,.18);padding:4px 10px;border-radius:20px}
+input,select,textarea{font:inherit;color:var(--t);background:var(--cd);border:1px solid var(--b);border-radius:8px;padding:7px 9px;max-width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--a);outline-offset:1px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}.row input{flex:1;min-width:120px}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:9px 16px;background:var(--a);color:#fff}
+button.s{background:var(--b);color:var(--t)}button.s2{background:var(--a2);color:#04202a;font-weight:600}button:disabled{opacity:.5;cursor:default}
+code,pre,.cd{font-family:Consolas,"Cascadia Mono",Menlo,monospace;font-size:14.5px}
+.tg{color:var(--tg);font-weight:600}.at{color:var(--at);font-style:normal}.vl{color:var(--vl);font-style:normal}
+.tk{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.nd2{width:36px;height:36px;padding:0;border-radius:50%;background:var(--c);color:var(--t);border:2px solid var(--b);font-weight:700}
+.nd2.cur{border-color:var(--a);box-shadow:0 0 0 3px rgba(79,70,229,.25)}.nd2.ok{background:var(--ok);border-color:var(--ok);color:#fff}.nd2.pt{background:var(--wa);border-color:var(--wa);color:#fff}.nd2.no{background:var(--no);border-color:var(--no);color:#fff}.nd2.sk{border-style:dashed;color:var(--m)}
+.fin{margin-left:auto;padding:7px 12px;font-size:14px;background:var(--c);color:var(--t);border:1px solid var(--b)}
+.pg{display:flex;align-items:center;gap:10px;margin-bottom:12px}.bar{flex:1;height:8px;background:var(--b);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--a2));transition:width .3s}.pg .m{white-space:nowrap}
+.th{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}.tn{background:var(--a);color:#fff;font-size:13px;font-weight:700;padding:3px 10px;border-radius:20px}
+.brief{background:var(--cd);border-left:4px solid var(--a2);border-radius:8px;padding:8px 12px;margin:6px 0 12px;font-size:15px}
+.ins{margin:0 0 12px}.q{margin:0 0 14px}.o{display:block;padding:5px 8px;border-radius:8px;cursor:pointer}.o:hover{background:var(--cd)}
+.f{margin-top:12px;font-size:15px}.g{color:var(--ok)}.r{color:var(--no)}table{border-collapse:collapse;width:100%}td{padding:6px;border-bottom:1px solid var(--b);vertical-align:top}
+.mt{position:relative;display:flex;justify-content:space-between;gap:60px;margin-top:12px}.col{display:flex;flex-direction:column;gap:12px;flex:1;z-index:1}
+.nd{border:2px solid var(--b);background:var(--cd);border-radius:10px;padding:9px;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none;text-align:center;font-size:15px}.nd.on{border-color:var(--a)}.nd.lin{border-color:var(--a2)}
+#sv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+@media(max-width:560px){.mt{gap:34px}.nd{padding:7px 4px;font-size:13px}main{padding:10px}.card{padding:14px}}
+.pool,.bk{border:2px dashed var(--b);border-radius:12px;padding:8px;min-height:56px;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}
+.bks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.bk{flex-direction:row;background:var(--cd)}.bk h4{width:100%;margin:0 0 4px;font-size:14px}.bk.hot{border-color:var(--a)}
+@media(max-width:560px){.bks{grid-template-columns:1fr}}
+.chip{background:var(--c);border:1px solid var(--b);border-radius:8px;padding:5px 9px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;font-family:Consolas,Menlo,monospace;font-size:14px;word-break:break-all}.chip.sel{border-color:var(--a);box-shadow:0 0 0 2px var(--a)}
+.ghost{position:fixed;z-index:99;pointer-events:none;transform:translate(-50%,-60%);box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.tree{background:var(--cd);border-radius:10px;padding:10px 12px;margin:0 0 12px;white-space:pre;overflow-x:auto;line-height:1.45}
+.pr{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 0;border-bottom:1px solid var(--b)}.pr input{flex:1;min-width:170px;font-family:Consolas,Menlo,monospace}
+.it{display:flex;align-items:center;gap:10px;background:var(--cd);border:1px solid var(--b);border-radius:10px;padding:8px 10px;margin:6px 0;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}.it.dg{border-color:var(--a);box-shadow:0 0 0 2px var(--a);background:var(--c)}
+.it .n{font-weight:700;color:var(--m);width:18px}.it .ic{flex:1;min-width:0}.it .ic code{display:block;overflow-x:auto;white-space:pre}.it button{padding:3px 10px;background:var(--b);color:var(--t)}
+.code{background:var(--cd);border-radius:10px;padding:10px 12px;overflow-x:auto;line-height:2.1}.code div{white-space:nowrap}.code select{font-family:Consolas,Menlo,monospace;font-size:14px;padding:3px 4px}
+.wc{display:flex;flex-direction:column;gap:6px;padding:10px 0;border-bottom:1px solid var(--b)}.wc code{background:var(--cd);padding:5px 8px;border-radius:8px;overflow-x:auto;white-space:pre}.wc select{width:100%}
+.cl{display:flex;gap:10px;align-items:center;background:var(--cd);border:1px solid var(--b);border-radius:8px;padding:4px 10px;margin:3px 0;cursor:pointer}.cl code{white-space:pre;flex:1;overflow-x:auto}.cl .n{color:var(--m);width:22px;text-align:right;font-size:13px}.cl.ok{border-color:var(--ok);background:rgba(22,163,74,.13)}.cl.no{border-color:var(--no);background:rgba(220,38,38,.1)}.ex{font-size:14px;margin:0 0 6px 40px}#hp{font-size:20px;margin:8px 0}
+.sim{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:700px){.sim{grid-template-columns:1fr}}
+.ed{background:var(--cd);border-radius:10px;padding:8px 10px;margin-bottom:8px}.ed .fn{font-weight:700;font-size:14px;margin-bottom:4px}.ed .ln2{display:flex;align-items:center;flex-wrap:wrap;gap:2px;margin:4px 0;font-family:Consolas,Menlo,monospace;font-size:14px}.ed input{width:170px;padding:3px 6px;font-family:Consolas,Menlo,monospace;font-size:14px}
+.brw{border:1px solid var(--b);border-radius:12px;overflow:hidden;background:#fff;color:#1b1f2a;align-self:start}.brw .bt{display:flex;gap:6px;align-items:center;background:#e7eaf2;padding:6px}.brw .bt button{padding:4px 9px;font-size:13px;background:#fff;color:#1b1f2a;border:1px solid #ccd2e0}
+.url{flex:1;background:#fff;border:1px solid #ccd2e0;border-radius:16px;padding:3px 10px;font-size:13px;font-family:Consolas,Menlo,monospace;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.bv{height:260px;overflow:auto;padding:10px 14px;position:relative}.bv h3{margin:4px 0 8px}.bv a{color:#1a56db;text-decoration:underline;cursor:pointer}.bv .im{border:2px dashed #b9c1d6;border-radius:10px;text-align:center;padding:40px 10px;font-size:15px}
+.toast{background:#1b1f2a;color:#fff;font-size:13px;padding:6px 10px;border-radius:8px;margin:6px;display:none}
+textarea{width:100%;height:220px;font-family:Consolas,Menlo,monospace;font-size:14px}iframe{width:100%;height:220px;border:1px dashed var(--b);border-radius:8px;background:#fff;margin-top:10px}
+.lk{pointer-events:none;opacity:.8}.done{background:var(--cd);border-radius:12px;padding:14px;text-align:center}
+.warn{border:2px solid var(--wa)}ul.er li{margin-bottom:4px}
+</style></head><body><main id="m"></main>
+<script>
+const SCRIPT_URL="https://script.google.com/macros/s/AKfycby5JuoBDhkyMaeFKb3bjrhbHsIZIhM4f741IKFEZzoxtfYlNnycEXdbmtxjUtl1QQYyRw/exec",KEY="змініть-на-свій-ключ",TASK="HTML. Гіперпосилання";
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const hl=s=>esc(s).replace(/ ([a-z-]+)=(&quot;.*?&quot;)/gi,' <i class="at">$1</i>=<i class="vl">$2</i>').replace(/ (download)(?=[ &])/g,' <i class="at">$1</i>').replace(/(&lt;\/?)([a-z0-9]+)/gi,'$1<b class="tg">$2</b>');
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const fmt=n=>String(n).replace(".",",");
+const ME={sn:"",fn:"",cl:""};
+const NM=["Співбесіда: тест","Атрибути посилань","Сортування адрес","Прокладаємо шляхи","Маршрут мандрівника","Конструктор посилань","Що станеться після кліку?","Полювання на жучків","Ремонт навігації"];
+const TY=["тест з одним варіантом відповіді","з'єднання лініями","групування (перетягування)","написання відносних шляхів","встановлення порядку (перетягування)","заповнення пропусків у коді","прогнозування результату","пошук помилок у коді","симуляція браузера"];
+const BR=["Перш ніж допустити тебе до проєкту, тимлід проводить коротку співбесіду про гіперпосилання.","У технічному завданні купа атрибутів. Розберімося, хто з них за що відповідає.","Клієнт надіслав список адрес для сайту. Розсортуй їх, щоб нічого не загубилося.","Сайт має кілька папок. Пропиши правильні відносні шляхи між файлами.","Тестувальник пройшов сайт, щоразу натискаючи першу кнопку-посилання. Віднови його маршрут.","Верстальник зробив блок посилань, але не дописав ключові слова. Заповни пропуски.","Перш ніж віддати сторінку «Львів» клієнту, перевір, що робить кожне посилання.","Стажер поспішав і наробив помилок на сторінці «Львів». Знайди всі жучки!","Після перенесення файлів у папки навігація зламалася. Полагодь посилання та перевір їх у браузері."];
+const MX=[3,3,3,3,3,3,3,1,3],CONT=[0,0,0,0,0,0,0,0,1],W=[8,6,5,10,5,7,7,10,12],WMX=W.reduce((a,b)=>a+b),N=NM.length;
+const T=NM.map(()=>({att:0,best:-1,errs:[],lock:false,skip:false,last:0})),DR={};
+let st=-1;
+const sc=(i,f)=>f>=1?W[i]:Math.round(W[i]*f*100)/100,PEN=.5,LK=()=>st>=0&&st<N&&T[st].lock;
+const FILES=["index.html","contacts.html","pages/karpaty.html","pages/lviv.html","pages/odesa.html","images/logo.png","images/lviv.jpg","docs/route.pdf"];
+const TREE=`📁 mandry/  <span class="m">(коренева папка сайту)</span>
+├── 📄 index.html
+├── 📄 contacts.html
+├── 📁 pages/
+│   ├── 📄 karpaty.html
+│   ├── 📄 lviv.html
+│   └── 📄 odesa.html
+├── 📁 images/
+│   ├── 🖼 logo.png
+│   └── 🖼 lviv.jpg
+└── 📁 docs/
+    └── 📑 route.pdf`;
+function rsv(from,h){h=String(h).split("#")[0].split("?")[0];if(!h)return from;if(/^[a-z][a-z0-9+.-]*:/i.test(h)||h[0]=="/")return null;const p=from.split("/");p.pop();for(const s of h.split("/")){if(s==""||s==".")continue;if(s==".."){if(!p.length)return null;p.pop()}else p.push(s)}return p.join("/")}
+
+/* ---------- каркас ---------- */
+function head(){const d=T.filter(t=>t.att>0).length;return `<div class="hd"><div><div class="b1">⚡ Веб-студія «Гіперлінк»</div><div class="m2">Проєкт: сайт-путівник «Мандри Україною»</div></div><div class="who">👤 ${esc(ME.sn)} ${esc(ME.fn)}, ${esc(ME.cl)}</div></div>
+<div class="tk">${NM.map((n,i)=>{const t=T[i],c=t.att?(t.best>=W[i]?"ok":t.best>0?"pt":"no"):t.skip?"sk":"";return `<button class="nd2 ${c} ${i==st?"cur":""}" onclick="jump(${i})" title="${esc(n)}">${i+1}</button>`}).join("")}<button class="fin" onclick="leave();finish()">🏁 Завершити</button></div>
+<div class="pg"><div class="bar"><i style="width:${d/N*100}%"></i></div><span class="m">Прогрес: ${d}/${N}</span></div>`}
+function R(){const m=$("#m");window.scrollTo(0,0);
+if(st<0){m.innerHTML=`<div class="card hero"><h1>🔗 HTML. Гіперпосилання</h1><div class="m">Веб-дизайн · 10–11 клас · ${N} завдань · максимум ${fmt(WMX)} балів</div>
+<p style="margin:12px 0 0">Вітаємо в команді веб-студії <b>«Гіперлінк»</b>! Наш клієнт — туристичний сайт-путівник <b>«Мандри Україною»</b>. Сторінки вже зверстано, але вони ще не пов'язані між собою. Виконай ${N} тікетів, щоб «оживити» сайт гіперпосиланнями.</p></div>
+<div class="card"><b>Що перевіряється:</b> знання тегу <code>&lt;a&gt;</code> та його атрибутів, видів адрес (абсолютні, відносні, якорі, mailto:, tel:), уміння прокладати відносні шляхи між файлами в папках, знаходити помилки й писати код навігації.
+<table style="margin-top:8px">${NM.map((n,i)=>`<tr><td><b>${i+1}. ${n}</b><br><span class="m">${TY[i]}</span></td><td style="white-space:nowrap;text-align:right">${fmt(W[i])} б.</td></tr>`).join("")}</table>
+<p class="m">Бали нараховуються за кожну правильну відповідь (від 0,5 до 2 балів залежно від складності). У «Полюванні на жучків» кожен хибний клік знімає 0,5 бала. Оцінка за 12-бальною шкалою = набрані бали ÷ ${fmt(WMX)} × 12 (з округленням, щонайменше 1). У кожному завданні до 3 спроб (зараховується найкраща), у «Полюванні на жучків» — одна гра. Після перевірки ви побачите лише кількість помилок. Завдання можна пропустити й повернутися до нього пізніше через номери вгорі.</p>
+<div class="row"><input id="sn" placeholder="Прізвище" value="${esc(ME.sn)}"><input id="fn" placeholder="Ім'я" value="${esc(ME.fn)}"><input id="cl" placeholder="Клас" value="${esc(ME.cl)}" style="max-width:120px"></div>
+<div class="row"><button onclick="go()">🚀 Почати роботу</button> <span id="e" class="r"></span></div></div>`;return}
+if(st==N){sum();return}
+const t=T[st];
+m.innerHTML=head()+`<div class="card"><div class="th"><span class="tn">Тікет #${st+1}</span><h2>${NM[st]}</h2></div><div class="brief">💬 ${BR[st]}</div><div id="b"></div><div id="at" class="m" style="margin-top:10px"></div><div class="f" id="f"></div>
+<div class="row"><button id="ck" onclick="chk()">Перевірити</button><button id="rs" class="s" onclick="rst()">↺ Почати спочатку</button><button id="sk" class="s" onclick="skip()">Пропустити →</button><button id="nx" class="s2" onclick="nxt()">Далі →</button></div></div>`;
+if(t.lock){$("#b").innerHTML=`<div class="done">✅ <b>Завдання перевірено.</b><br>Кількість помилок в останній спробі: <b>${t.last}</b><br><span class="m">Спроб використано: ${t.att} з ${MX[st]}. Зараховано: ${fmt(t.best)} з ${fmt(W[st])} б.</span></div>`}
+else RN[st]();ub()}
+function ub(){const t=T[st],ck=$("#ck"),rs=$("#rs"),sk=$("#sk"),nx=$("#nx");if(!ck)return;const left=MX[st]-t.att;
+if(t.lock){ck.style.display="none";sk.style.display="none";nx.style.display="";rs.style.display=left>0&&t.best<W[st]&&st!=7?"":"none";rs.textContent="↺ Спробувати ще раз (залишилось: "+left+")"}
+else{ck.style.display="";sk.style.display="";nx.style.display=t.att?"":"none";rs.style.display=st==7?"none":"";rs.textContent="↺ Почати спочатку";ck.textContent=st==7?"Завершити гру":"Перевірити"}
+nx.textContent=st==N-1?"До підсумку →":"Далі →";const u=Math.min(t.att,MX[st]);
+$("#at").innerHTML=st==7?"Одна гра · 3 життя":`Спроби: <span style="color:var(--a)">${"●".repeat(u)}</span><span style="color:var(--b)">${"●".repeat(MX[st]-u)}</span> використано ${u} з ${MX[st]}`}
+function go(){ME.sn=$("#sn").value.trim();ME.fn=$("#fn").value.trim();ME.cl=$("#cl").value.trim();
+if(!ME.sn||!ME.fn||!ME.cl){$("#e").textContent="Заповніть прізвище, ім'я та клас.";return}
+try{fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",keepalive:true,body:JSON.stringify({key:KEY,task:"Реєстрація",fields:{"ПІБ учня":ME.sn+" "+ME.fn,"Клас":ME.cl,"Назва проєкту":TASK}})}).catch(()=>{})}catch(x){}
+st=0;R()}
+function leave(){if(st==7&&G8.on&&!T[7].lock)end8(true)}
+function jump(i){leave();st=i;R()}
+function nxt(){leave();if(st>=N-1)finish();else{st++;R()}}
+function skip(){leave();if(!T[st].att)T[st].skip=true;nxt()}
+function rst(){const t=T[st];if(t.lock){if(MX[st]-t.att<=0)return;t.lock=false}delete DR[st];R()}
+function chk(){if(LK())return;const r=CK[st]();if(r)rec(st,r)}
+const PRZ=["Чудово! Жодної помилки — так тримати! 🎉","Бездоганно! Ти справжній веб-розробник! 🌟","Відмінна робота! Усе правильно! 👏"],MOT=["Нічого страшного: помилки допомагають вчитися. Наступного разу вийде краще! 💪","Не засмучуйся — кожна помилка наближає до майстерності! 🚀","Не зупиняйся — у тебе обов'язково вийде! 🙂"],RETRY=["Можна спробувати ще раз! Уважно перечитай умову й перевір себе. 💪","Не здавайся — виправ помилки й перевір знову, у тебе все вийде! 🚀"];
+const pk=a=>a[Math.random()*a.length|0];
+function rec(i,r){const t=T[i];t.att++;t.skip=false;const f=r.tot?r.ok/r.tot:0,p=Math.max(0,sc(i,f)-(r.pen||0)),full=r.ok==r.tot&&!r.pen;t.last=r.tot-r.ok;
+if(p>=t.best){t.best=p;t.errs=r.errs.slice()}
+if(!CONT[i]||full||t.att>=MX[i])t.lock=true;
+const left=MX[i]-t.att,retry=!full&&left>0&&i!=7;
+if(t.lock){$("#b").querySelectorAll("input,select,textarea,button").forEach(x=>{if(!x.closest(".brw"))x.disabled=true});$("#b").classList.add("lk")}
+$("#f").innerHTML=(r.msg||`Кількість помилок: <b>${r.tot-r.ok}</b>`)+`<div style="margin-top:6px" class="${full?"g":""}"><b>${pk(full?PRZ:retry?RETRY:MOT)}</b></div>`;
+const hb=$("#m").querySelector(".tk");if(hb){const tmp=document.createElement("div");tmp.innerHTML=head();$("#m").querySelector(".tk").replaceWith(tmp.querySelector(".tk"));$("#m").querySelector(".pg").replaceWith(tmp.querySelector(".pg"))}
+ub()}
+function finish(){const p=T.map((t,i)=>t.att?-1:i).filter(i=>i>=0);
+if(!p.length){st=N;R();return}
+$("#m").innerHTML=head()+`<div class="card warn"><h2>⚠️ Залишилися невиконані завдання</h2><p>Ви ще не виконали (або пропустили) такі завдання. За них буде 0 балів.</p><table>${p.map(i=>`<tr><td><b>${i+1}. ${NM[i]}</b></td><td style="text-align:right"><button class="s" onclick="st=${i};R()">Повернутися</button></td></tr>`).join("")}</table>
+<div class="row"><button onclick="st=${p[0]};R()">Виконати пропущені</button><button class="s" onclick="st=N;R()">Все одно завершити</button></div></div>`;window.scrollTo(0,0)}
+
+/* ---------- 1. Тест ---------- */
+const Q=[
+{q:"Який тег створює гіперпосилання?",o:["<a>","<link>","<href>","<url>"],a:0,e:"Гіперпосилання створює парний тег <a> (anchor — «якір»); <link> підключає зовнішні файли (наприклад, стилі) і не є посиланням на сторінці."},
+{q:"Який атрибут задає адресу, на яку веде посилання?",o:["src","href","target","title"],a:1,e:"Адресу посилання задає атрибут href (hypertext reference — гіпертекстове посилання)."},
+{q:"Як зробити, щоб документ за посиланням відкрився в новій вкладці?",o:['target="_self"','target="_blank"','new="tab"','rel="blank"'],a:1,e:'Нову вкладку (вікно) відкриває target="_blank"; _self — відкриття в поточній вкладці (за замовчуванням).'},
+{q:'Яке значення href переведе до елемента <section id="menu"> на цій самій сторінці?',o:['"menu"','".menu"','"#menu"','"id=menu"'],a:2,e:"Посилання на елемент з id на цій сторінці записують через решітку: #menu."},
+{q:'Що станеться після кліку на посилання з href="mailto:info@mandry.ua"?',o:["відкриється сайт mandry.ua","відкриється поштова програма з листом на цю адресу","завантажиться файл","нічого, це помилка"],a:1,e:"Схема mailto: відкриває поштову програму з уже вказаною адресою отримувача."},
+{q:"Який атрибут показує підказку під час наведення вказівника миші на посилання?",o:["alt","name","title","hint"],a:2,e:"Спливну підказку задає атрибут title; alt — альтернативний текст для зображень."},
+{q:"Яка з адрес є абсолютною?",o:["pages/lviv.html","https://mandry.ua/lviv.html","../lviv.html","#lviv"],a:1,e:"Абсолютна адреса містить протокол і доменне ім'я сервера (https://mandry.ua/…); інші адреси — відносні або якір."},
+{q:"Що означає ../ на початку відносного шляху?",o:["поточна папка","коренева папка диска","перехід на один рівень вище (до батьківської папки)","папка pages"],a:2,e:"../ — вихід з поточної папки на рівень вище, до батьківської папки."}];
+function r1(){$("#b").innerHTML=`<p class="ins m">Оберіть <b>одну правильну відповідь</b> у кожному з ${Q.length} питань.</p>`+Q.map((q,i)=>`<div class="q"><b>${i+1}. ${esc(q.q)}</b>${q.o.map((o,j)=>`<label class="o"><input type="radio" name="q${i}" value="${j}"> <code>${esc(o)}</code></label>`).join("")}</div>`).join("")}
+function c1(){let ok=0,er=[];Q.forEach((q,i)=>{const v=document.querySelector(`input[name=q${i}]:checked`);if(v&&+v.value==q.a)ok++;else er.push(`питання ${i+1}: ${v?"обрано «"+q.o[v.value]+"» — неправильно":"відповіді немає"}. ${q.e}`)});return{ok,tot:Q.length,errs:er}}
+
+/* ---------- 2. З'єднання лініями ---------- */
+const PR=[["href",0],['target="_blank"',1],["title",2],["download",3],['href="tel:…"',4],['href="#top"',5]];
+const PO=["адреса (URL) документа, на який веде посилання","відкриття документа в новій вкладці (вікні)","спливна підказка під час наведення вказівника","завантаження файлу замість його відкриття","здійснення телефонного дзвінка",'перехід до елемента з id="top" на цій самій сторінці',"шлях до файлу вбудованого зображення","альтернативний текст, якщо зображення не завантажилось"];
+let RO=[],cn={},sel=null,dg=null;
+const lnS=(a,b,c)=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c}" stroke-width="3" stroke-linecap="round"/><circle cx="${a[0]}" cy="${a[1]}" r="5" fill="${c}"/><circle cx="${b[0]}" cy="${b[1]}" r="5" fill="${c}"/>`;
+function con(l,r){for(const k in cn)if(cn[k]==r)delete cn[k];cn[l]=r}
+function cl2(s,i){if(sel&&sel.s!=s){con(s=="l"?i:sel.i,s=="r"?i:sel.i);sel=null}else if(sel&&sel.s==s&&sel.i==i)sel=null;else if(!sel&&(s=="l"?cn[i]!==undefined:Object.values(cn).includes(i))){if(s=="l")delete cn[i];else for(const k in cn)if(cn[k]==i)delete cn[k]}else sel={s,i}}
+function dr2(){const mt=$("#mt");if(!mt)return;const B=mt.getBoundingClientRect();let h="";
+const nd=(s,i)=>mt.querySelector(`.nd[data-s="${s}"][data-i="${i}"]`),pt=(n,side)=>{const b=n.getBoundingClientRect();return[(side=="r"?b.right:b.left)-B.left,b.top+b.height/2-B.top]};
+mt.querySelectorAll(".nd").forEach(n=>{n.classList.toggle("on",!!sel&&sel.s==n.dataset.s&&sel.i==+n.dataset.i);n.classList.remove("lin")});
+for(const k in cn){h+=lnS(pt(nd("l",k),"r"),pt(nd("r",cn[k]),"l"),"var(--a)");nd("l",k).classList.add("lin");nd("r",cn[k]).classList.add("lin")}
+if(dg){const a=pt(nd(dg.s,dg.i),dg.s=="l"?"r":"l");h+=lnS(a,[dg.px-B.left,dg.py-B.top],"var(--a2)")}
+$("#sv").innerHTML=h}
+function r2(){RO=shuf([0,1,2,3,4,5,6,7]);cn={};sel=null;dg=null;
+$("#b").innerHTML=`<p class="ins m">З'єднайте лінією кожен атрибут (або значення) тегу <code>&lt;a&gt;</code> з його призначенням: потягніть від одного елемента до іншого або натисніть по черзі на обидва. Натисніть на з'єднаний елемент, щоб прибрати лінію. Два варіанти праворуч — зайві.</p><div id="mt" class="mt"><svg id="sv"></svg><div class="col">${PR.map((x,i)=>`<div class="nd" data-s="l" data-i="${i}"><code>${esc(x[0])}</code></div>`).join("")}</div><div class="col">${RO.map(j=>`<div class="nd" data-s="r" data-i="${j}">${esc(PO[j])}</div>`).join("")}</div></div>`;
+const mt=$("#mt");
+mt.onpointerdown=e=>{const n=e.target.closest(".nd");if(!n||LK())return;e.preventDefault();dg={s:n.dataset.s,i:+n.dataset.i,x:e.clientX,y:e.clientY,px:e.clientX,py:e.clientY,mv:false}};
+mt.onpointermove=e=>{if(!dg)return;if(Math.abs(e.clientX-dg.x)+Math.abs(e.clientY-dg.y)>8)dg.mv=true;dg.px=e.clientX;dg.py=e.clientY;dr2()};
+mt.onpointerup=e=>{if(!dg)return;const g=dg;dg=null;const n=document.elementFromPoint(e.clientX,e.clientY),t=n&&n.closest(".nd");
+if(g.mv&&t&&t.dataset.s!=g.s){con(g.s=="l"?g.i:+t.dataset.i,g.s=="r"?g.i:+t.dataset.i);sel=null}else if(!g.mv||(t&&t.dataset.s==g.s&&+t.dataset.i==g.i))cl2(g.s,g.i);dr2()};
+mt.onpointercancel=mt.onpointerleave=()=>{if(dg){dg=null;dr2()}};setTimeout(dr2,30)}
+function c2(){let ok=0,er=[];PR.forEach((x,i)=>{if(cn[i]===x[1])ok++;else er.push(`${x[0]}: ${cn[i]===undefined?"не з'єднано":"з'єднано з «"+PO[cn[i]]+"»"}, а насправді означає «${PO[x[1]]}»`)});sel=null;dr2();return{ok,tot:PR.length,errs:er}}
+addEventListener("resize",()=>{if(st==1)dr2()});
+
+/* ---------- 3. Групування ---------- */
+const GB=["Абсолютна адреса","Відносна адреса","Якір (на цій сторінці)","Спеціальна схема (пошта, телефон)"];
+const GE=["містить протокол і доменне ім'я — це абсолютна адреса","шлях задано відносно поточної сторінки, без протоколу й домену — це відносна адреса","починається з # — це якір на елемент з id на цій сторінці","схема mailto: або tel: — це спеціальне посилання"];
+const GC=[["https://mandry.ua/lviv.html",0],["http://www.ukraine.ua",0],["https://uk.wikipedia.org/wiki/Карпати",0],["pages/odesa.html",1],["../index.html",1],["images/logo.png",1],["#contacts",2],["#top",2],["mailto:info@mandry.ua",3],["tel:+380441234567",3]];
+let GA=[],GS=null,GO=[];
+function r3(){GO=shuf(GC.map((x,i)=>i));GA=GC.map(()=>-1);GS=null;
+$("#b").innerHTML=`<p class="ins m">Розподіліть адреси за видами: перетягніть кожну картку в потрібну групу (або натисніть на картку, а потім на групу). Щоб повернути картку, перетягніть її назад у верхню область.</p><div id="g3"></div>`;dr3();
+const root=$("#g3");
+root.onpointerdown=e=>{const c=e.target.closest(".chip");if(!c||LK())return;e.preventDefault();const sx=e.clientX,sy=e.clientY,i=+c.dataset.i;let g=null;
+const mv=ev=>{if(!g&&Math.abs(ev.clientX-sx)+Math.abs(ev.clientY-sy)>6){g=c.cloneNode(true);g.classList.add("ghost");document.body.appendChild(g)}if(g){g.style.left=ev.clientX+"px";g.style.top=ev.clientY+"px";document.querySelectorAll("#g3 .bk,#g3 .pool").forEach(b=>b.classList.remove("hot"));const el=document.elementFromPoint(ev.clientX,ev.clientY),b=el&&el.closest("#g3 [data-k]");if(b)b.classList.add("hot")}};
+const up=ev=>{removeEventListener("pointermove",mv);removeEventListener("pointerup",up);removeEventListener("pointercancel",up);
+if(g){g.remove();const el=document.elementFromPoint(ev.clientX,ev.clientY),b=el&&el.closest("#g3 [data-k]");if(b)GA[i]=+b.dataset.k;GS=null}else GS=GS===i?null:i;dr3()};
+addEventListener("pointermove",mv);addEventListener("pointerup",up);addEventListener("pointercancel",up)};
+root.onclick=e=>{if(e.target.closest(".chip")||GS===null||LK())return;const b=e.target.closest("[data-k]");if(b){GA[GS]=+b.dataset.k;GS=null;dr3()}}}
+function dr3(){const ch=k=>GO.filter(i=>GA[i]==k).map(i=>`<span class="chip ${GS===i?"sel":""}" data-i="${i}">${esc(GC[i][0])}</span>`).join("");
+$("#g3").innerHTML=`<div class="pool" data-k="-1">${ch(-1)||'<span class="m">Усі картки розподілено ✔</span>'}</div><div class="bks">${GB.map((n,k)=>`<div class="bk" data-k="${k}"><h4>${n}</h4>${ch(k)}</div>`).join("")}</div>`}
+function c3(){let ok=0,er=[];GC.forEach((x,i)=>{if(GA[i]==x[1])ok++;else er.push(`«${x[0]}»: ${GA[i]<0?"не розподілено":"віднесено до групи «"+GB[GA[i]]+"»"}, а ця адреса ${GE[x[1]]}`)});GS=null;dr3();return{ok,tot:GC.length,errs:er}}
+
+/* ---------- 4. Відносні шляхи ---------- */
+const PT=[["index.html","pages/karpaty.html"],["pages/lviv.html","index.html"],["pages/lviv.html","pages/odesa.html"],["pages/odesa.html","images/lviv.jpg"],["contacts.html","docs/route.pdf"]];
+function r4(){$("#b").innerHTML=`<p class="ins m">Ось структура папок сайту. Для кожного посилання впишіть <b>відносний шлях</b> (значення атрибута href), яким воно має вести зі сторінки до файлу.</p><div class="tree cd">${TREE}</div>`+PT.map((p,i)=>`<div class="pr"><span>${i+1}. Зі сторінки <code><b>${p[0]}</b></code> до файлу <code><b>${p[1]}</b></code>:</span><span style="display:flex;align-items:center;gap:4px;flex:1;min-width:230px"><code>href="</code><input id="p${i}" autocomplete="off" autocapitalize="off" spellcheck="false"><code>"</code></span></div>`).join("")}
+function c4(){let ok=0,er=[];PT.forEach((p,i)=>{const v=$("#p"+i).value.trim(),r=v&&!/^[a-z][a-z0-9+.-]*:|^\/|^#/i.test(v)?rsv(p[0],v):null;
+if(v&&r===p[1])ok++;else er.push(`${p[0]} → ${p[1]}: ${!v?"шлях не вписано":"введено «"+v+"» — "+(r==null?"це не відносний шлях або він виходить за межі сайту":"такий шлях веде до «"+r+"»"+(FILES.includes(r)?"":" (такого файлу немає)"))}. Шлях рахують від папки, де лежить поточна сторінка; ../ — вихід на рівень вище`)});return{ok,tot:PT.length,errs:er}}
+
+/* ---------- 5. Маршрут (порядок) ---------- */
+const RT=[["index.html",'<a href="pages/karpaty.html">Далі →</a>'],["pages/karpaty.html",'<a href="lviv.html">Далі →</a>'],["pages/lviv.html",'<a href="../contacts.html">Далі →</a>'],["contacts.html",'<a href="pages/odesa.html">Далі →</a>'],["pages/odesa.html",'<a href="../index.html">На головну</a>']];
+let RO5=[],DG5=null;
+function r5(){do RO5=shuf([0,1,2,3,4]);while(RO5.every((x,i)=>x==i));DG5=null;
+$("#b").innerHTML=`<p class="ins m">Тестувальник почав зі сторінки <code>index.html</code> і щоразу натискав посилання, показане на картці сторінки. Останньою була сторінка, посилання з якої повертає на головну. Розташуйте сторінки в порядку переходів: перетягуйте картки або користуйтеся кнопками ▲▼.</p><details class="m" style="margin-bottom:8px"><summary>Показати структуру папок</summary><div class="tree cd">${TREE}</div></details><div id="L"></div>`;dr5();
+const box=$("#L");
+box.onpointerdown=e=>{const it=e.target.closest(".it");if(!it||e.target.closest("button")||LK())return;e.preventDefault();DG5=+it.dataset.i;try{box.setPointerCapture(e.pointerId)}catch(x){}dr5()};
+box.onpointermove=e=>{if(DG5===null)return;const el=document.elementFromPoint(e.clientX,e.clientY),it=el&&el.closest("#L .it");if(it){const j=+it.dataset.i;if(j!==DG5){RO5.splice(j,0,RO5.splice(DG5,1)[0]);DG5=j;dr5()}}};
+box.onpointerup=box.onpointercancel=()=>{if(DG5!==null){DG5=null;dr5()}}}
+function dr5(){$("#L").innerHTML=RO5.map((k,i)=>`<div class="it ${DG5===i?"dg":""}" data-i="${i}"><span class="n">${i+1}</span><div class="ic"><b>📄 ${RT[k][0]}</b><code>${hl(RT[k][1])}</code></div><button onclick="mv5(${i},-1)" aria-label="вгору">▲</button><button onclick="mv5(${i},1)" aria-label="вниз">▼</button></div>`).join("")}
+function mv5(i,d){if(LK())return;const j=i+d;if(j<0||j>=RO5.length)return;[RO5[i],RO5[j]]=[RO5[j],RO5[i]];dr5()}
+function c5(){let ok=0,er=[];RO5.forEach((k,i)=>{if(k==i)ok++;else er.push(`крок ${i+1}: сторінка «${RT[k][0]}» стоїть не на своєму місці — перевірте, куди насправді веде посилання з попередньої сторінки (відносний шлях рахують від папки поточної сторінки)`)});return{ok,tot:5,errs:er}}
+
+/* ---------- 6. Пропуски ---------- */
+const FB=[{o:["id","name","href","class"],a:"id",e:"щоб на елемент можна було послатися через #top, йому задають атрибут id"},{o:["href","src","link","url"],a:"href",e:"адресу посилання задає атрибут href"},{o:["_blank","_self","_new","blank_"],a:"_blank",e:'нову вкладку відкриває target="_blank"'},{o:["mailto","mail","email","post"],a:"mailto",e:"для листа використовують схему mailto:"},{o:["tel","phone","call","sms"],a:"tel",e:"для дзвінка використовують схему tel:"},{o:["download","save","file","get"],a:"download",e:"завантаження файлу вмикає атрибут download"},{o:["#","@",".","/"],a:"#",e:"посилання на елемент з id на цій сторінці починається з #"}];
+const FT=['<h1 {0}="top">Мандри Україною</h1>','<a {1}="https://visitukraine.today" target="{2}" title="Туристичний портал">Visit Ukraine</a>','<a href="{3}:info@mandry.ua">Написати нам</a>','<a href="{4}:+380441234567">Подзвонити</a>','<a href="docs/route.pdf" {5}>Завантажити маршрут (PDF)</a>','<a href="{6}top">Нагору ↑</a>'];
+const FR=["Заголовок має бути «ціллю» для посилання «Нагору».","Посилання на туристичний портал відкривається в новій вкладці.","Посилання створює новий лист на адресу info@mandry.ua.","Посилання пропонує зателефонувати за номером.","Файл маршруту завантажується, а не відкривається.","Посилання «Нагору» переводить до заголовка сторінки."];
+function r6(){$("#b").innerHTML=`<p class="ins m">Оберіть у кожному пропуску потрібне слово чи символ, щоб код відповідав вимогам:</p><ol class="m" style="margin:0 0 10px;padding-left:22px">${FR.map(x=>`<li>${x}</li>`).join("")}</ol><div class="code">${FT.map(l=>`<div>${l.split(/(\{\d\})/).map(s=>{const m=s.match(/^\{(\d)\}$/);return m?`<select id="f${m[1]}"><option value="">—</option>${shuf(FB[m[1]].o).map(o=>`<option>${esc(o)}</option>`).join("")}</select>`:esc(s)}).join("")}</div>`).join("")}</div>`}
+function c6(){let ok=0,er=[];FB.forEach((b,k)=>{const v=$("#f"+k).value;if(v==b.a)ok++;else er.push(`пропуск ${k+1}: ${v?"обрано «"+v+"» — неправильно":"не заповнено"}; ${b.e}`)});return{ok,tot:FB.length,errs:er}}
+
+/* ---------- 7. Що станеться ---------- */
+const OC=["відкриється сторінка odesa.html з тієї ж папки, у цій самій вкладці","відкриється сайт lviv.travel у новій вкладці",'сторінка прокрутиться до елемента з id="food"',"файл route.pdf буде завантажено на пристрій","відкриється поштова програма з новим листом на info@mandry.ua","пристрій запропонує зателефонувати за номером","браузер покаже помилку 404 — такого файлу немає","відкриється головна сторінка index.html"];
+const WC=[['<a href="odesa.html">Одеса</a>',0,"шлях без назви папки шукає файл у тій самій папці pages — там є odesa.html"],['<a href="https://lviv.travel" target="_blank">lviv.travel</a>',1,'абсолютна адреса з target="_blank" відкривається в новій вкладці'],['<a href="#food">Кухня Львова</a>',2,"#food — якір на елемент цієї сторінки"],['<a href="../docs/route.pdf" download>Маршрут</a>',3,"атрибут download змушує браузер завантажити файл"],['<a href="mailto:info@mandry.ua">Пишіть нам</a>',4,"схема mailto: відкриває поштову програму"],['<a href="tel:+380441234567">Гаряча лінія</a>',5,"схема tel: пропонує здійснити дзвінок"],['<a href="pages/odesa.html">Одеса</a>',6,"зі сторінки в папці pages шлях pages/odesa.html веде до pages/pages/odesa.html, якого не існує — 404"]];
+function r7(){const O=shuf(OC.map((x,i)=>i));$("#b").innerHTML=`<p class="ins m">Ви тестуєте сторінку <code>pages/lviv.html</code> (на ній є елемент з <code>id="food"</code>). Оберіть, що станеться після кліку на кожне посилання.</p><details class="m" style="margin-bottom:6px"><summary>Показати структуру папок</summary><div class="tree cd">${TREE}</div></details>`+WC.map((w,i)=>`<div class="wc"><b>${i+1}.</b><code>${hl(w[0])}</code><select id="w${i}"><option value="">— оберіть результат —</option>${O.map(j=>`<option value="${j}">${esc(OC[j])}</option>`).join("")}</select></div>`).join("")}
+function c7(){let ok=0,er=[];WC.forEach((w,i)=>{const v=$("#w"+i).value;if(v!==""&&+v==w[1])ok++;else er.push(`посилання ${i+1} ${w[0]}: ${v===""?"результат не обрано":"обрано «"+OC[v]+"» — неправильно"}; ${w[2]}`)});return{ok,tot:WC.length,errs:er}}
+
+/* ---------- 8. Жучки ---------- */
+const BG=[['<h1 id="top">Львів — місто левів</h1>'],["<nav>"],['  <a href="#history">Історія</a> |'],['  <a href="#cofee">Кава</a> |','Якір #cofee не збігається з id="coffee" розділу нижче, тож посилання нікуди не переведе. Значення після # має точно збігатися з id.'],['  <a herf="#contacts">Контакти</a>',"Атрибут написано з помилкою: herf замість href. Браузер не знає такого атрибута, посилання не працює."],["</nav>"],['<section id="history">Місто засноване в XIII столітті.</section>'],['<section id="coffee">Найкраща кава — у Львові!</section>'],['<p>Більше на <a href="https://lviv.travel target="_blank">lviv.travel</a></p>','Не закрито лапки після адреси: має бути href="https://lviv.travel" target="_blank".'],['<p><a href="../images/lviv.jpg">Фото міста</a></p>'],['<p><a href="odesa.html">Далі: Одеса</a></p>'],['<p><a src="../index.html">На головну</a></p>',"Для посилання адресу задає атрибут href; src використовують для зображень, скриптів тощо."],['<section id="contacts">'],['  <a href="mail:info@mandry.ua">Написати</a>',"Схема для пошти — mailto:, а не mail:."],['  <a href="tel:+380441234567">Подзвонити</a>'],["</section>"],['<a href="#top">Нагору ↑</a>']];
+const NB=BG.filter(x=>x[1]).length,G8={on:false,hp:3,ct:0,ck:[],wr:[]};
+function r8(){Object.assign(G8,{on:false,hp:3,ct:0,ck:BG.map(()=>0),wr:[]});
+$("#b").innerHTML=`<p class="ins m">У коді сторінки <code>pages/lviv.html</code> сховалося <b>${NB} жучків</b> 🐞 — помилок у гіперпосиланнях. Натискайте на рядки з помилками. Кожен хибний клік забирає одне життя ❤️ (усього 3) і <b>0,5 бала</b>. Гра одна — будьте уважні!</p><div id="hp"></div><div id="cdl"></div>`;dr8()}
+function dr8(){$("#hp").innerHTML="❤️".repeat(G8.hp)+"🖤".repeat(3-G8.hp)+` &nbsp; 🐞 спіймано: <b>${G8.ct} з ${NB}</b>`;
+$("#cdl").innerHTML=BG.map((x,i)=>{const k=G8.ck[i];return `<div class="cl ${k==1?"ok":k?"no":""}" onclick="hit(${i})"><span class="n">${i+1}</span><code>${hl(x[0])}</code>${k==1?"🐞✔":k==2?"✖":k==3?"🐞":""}</div>`+(k==1?`<div class="ex g">${esc(x[1])}</div>`:k==2?`<div class="ex r">У цьому рядку помилки немає.</div>`:k==3?`<div class="ex r">Пропущено: ${esc(x[1])}</div>`:"")}).join("")}
+function hit(i){if(LK()||G8.ck[i])return;G8.on=true;if(BG[i][1]){G8.ck[i]=1;G8.ct++}else{G8.ck[i]=2;G8.hp--;G8.wr.push(i)}dr8();if(G8.ct==NB||G8.hp==0)end8()}
+function end8(silent){const er=[];BG.forEach((x,i)=>{if(x[1]&&G8.ck[i]!=1){G8.ck[i]=3;er.push(`пропущено помилку в рядку ${i+1} «${x[0].trim()}» — ${x[1]}`)}});G8.wr.forEach(n=>er.push(`рядок ${n+1} «${BG[n][0].trim()}» позначено помилково — там помилки немає (штраф −0,5 бала)`));G8.on=false;
+if(silent){const t=T[7];t.att++;t.skip=false;t.lock=true;t.last=NB-G8.ct;t.best=Math.max(0,sc(7,G8.ct/NB)-G8.wr.length*PEN);t.errs=er;return}
+dr8();rec(7,{ok:G8.ct,tot:NB,errs:er,pen:G8.wr.length*PEN,msg:(G8.ct==NB?"Усіх жучків спіймано! 🎉":`Спіймано жучків: <b>${G8.ct} з ${NB}</b>. Пропущені помилки позначено 🐞.`)+(G8.wr.length?` Хибних кліків: <b>${G8.wr.length}</b> (штраф −${fmt(G8.wr.length*PEN)} б.).`:"")})}
+function c8(){end8();return null}
+
+/* ---------- 9. Симуляція ---------- */
+const SL=[{p:"index.html",t:"Львів",to:"pages/lviv.html",v:"lviv.html"},{p:"index.html",t:"Карпати",to:"pages/karpaty.html",v:"pages\\karpaty.html"},{p:"pages/lviv.html",t:"На головну",to:"index.html",v:"index.html"},{p:"pages/lviv.html",t:"Фото Львова",to:"images/lviv.jpg",v:"images/lviv.jpg"},{p:"pages/karpaty.html",t:"Сусідня сторінка: Львів",to:"pages/lviv.html",v:"pages/lviv.html"},{p:"pages/karpaty.html",t:"Нагору ↑",to:"#top",v:"top"}];
+let SV=[],BC="index.html",BH=[];
+function r9(){SV=DR[8]?DR[8].slice():SL.map(s=>s.v);BC="index.html";BH=[];
+const grp=["index.html","pages/lviv.html","pages/karpaty.html"];
+$("#b").innerHTML=`<p class="ins m">Стажер переніс сторінки в папки, і всі 6 посилань перестали працювати. Виправте значення <code>href</code> у редакторі й перевірте кожне посилання кліком у віртуальному браузері. Перевіряти в браузері можна скільки завгодно, а кнопка «Перевірити» — до 3 спроб.</p><details class="m" style="margin-bottom:8px"><summary>Показати структуру папок</summary><div class="tree cd">${TREE}</div></details>
+<div class="sim"><div>${grp.map(g=>`<div class="ed"><div class="fn">📄 ${g}</div>${SL.map((s,k)=>s.p==g?`<div class="ln2"><span>&lt;<b class="tg">a</b> <i class="at">href</i>="</span><input data-k="${k}" value="${esc(SV[k])}" autocomplete="off" autocapitalize="off" spellcheck="false"><span>"&gt;${esc(s.t)}&lt;/<b class="tg">a</b>&gt;</span></div>`:"").join("")}</div>`).join("")}</div>
+<div class="brw"><div class="bt"><button onclick="bBack()" title="Back (Назад)">←</button><button onclick="bNav('index.html',true)" title="Home (Додому)">⌂</button><div class="url" id="url"></div></div><div class="toast" id="tst"></div><div class="bv" id="bv"></div></div></div>`;
+$("#b").querySelectorAll(".ed input").forEach(x=>x.oninput=()=>{SV[+x.dataset.k]=x.value;DR[8]=SV.slice();bNav(BC,false,true)});
+$("#bv").onclick=e=>{const a=e.target.closest("a[data-k]");if(a)bClick(+a.dataset.k)};bNav("index.html",true)}
+const lk=k=>`<a data-k="${k}">${esc(SL[k].t)}</a>`,LOREM="Карпати — найвищі гори України. Тут можна піднятися на Говерлу, покататися на лижах у Буковелі та побачити озеро Синевир. Найкращий час для походів — пізня весна й осінь. ";
+function page(p){if(p=="index.html")return `<h3>🧭 Мандри Україною</h3><p>Обирайте напрямок подорожі:</p><ul><li>${lk(0)}</li><li>${lk(1)}</li></ul>`;
+if(p=="pages/lviv.html")return `<h3>🦁 Львів</h3><p>Кава, бруківка й леви на кожному кроці.</p><p>${lk(3)}</p><p>${lk(2)}</p>`;
+if(p=="pages/karpaty.html")return `<h3 id="top">⛰ Карпати</h3><p>${LOREM}</p><p>${lk(4)}</p><p>${LOREM.repeat(3)}</p><p>${lk(5)}</p>`;
+if(/\.(png|jpg)$/.test(p))return `<div class="im">🖼<br><b>${esc(p)}</b><br>Зображення відкрито</div>`;
+if(/\.pdf$/.test(p))return `<div class="im">📑<br><b>${esc(p)}</b><br>Документ відкрито</div>`;
+if(FILES.includes(p))return `<h3>📄 ${esc(p)}</h3><p style="color:#666">Ця сторінка існує, але не входить у завдання. Натисніть ← (Назад).</p>`;
+return `<h3 style="color:#c62828">404 — Not Found (не знайдено)</h3><p>Файл <code>${esc(p)}</code> на сервері не існує.</p><p style="color:#666">Натисніть ← (Назад) і виправте посилання.</p>`}
+function bNav(p,push,keep){if(push&&BC!==p)BH.push(BC);BC=p;const bv=$("#bv");if(!bv)return;const y=bv.scrollTop;bv.innerHTML=page(p);$("#url").innerHTML="https://mandry.ua/<b>"+esc(p)+"</b>";bv.scrollTop=keep?y:0}
+function bBack(){if(BH.length)bNav(BH.pop(),false)}
+function toast(s){const t=$("#tst");t.textContent=s;t.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display="none",2600)}
+function bClick(k){const v=SV[k].trim();if(!v){toast("Атрибут href порожній — посилання нікуди не веде");return}
+if(v[0]=="#"){if(v=="#top"&&BC=="pages/karpaty.html"){$("#bv").scrollTop=0;toast('Перехід до елемента з id="top" ✔')}else toast(`На сторінці немає елемента з id="${v.slice(1)}" — нічого не сталося`);return}
+const r=rsv(BC,v);if(r==null){toast("Ця адреса веде за межі сайту");return}bNav(r,true)}
+function c9(){let ok=0,er=[];SL.forEach((s,k)=>{const v=SV[k].trim();let good,d;
+if(s.to[0]=="#"){good=v==s.to;d='для переходу до заголовка з id="top" значення має починатися з #'}
+else{const r=v&&!/^#/.test(v)?rsv(s.p,v):null;good=r===s.to;d=!v?"значення порожнє":r==null?"шлях не відносний або веде за межі сайту":FILES.includes(r)?`веде до «${r}», а потрібно до «${s.to}»`:`веде до неіснуючого файлу «${r}» (404)`;if(v.includes("\\"))d+=" (у веб-адресах роздільник папок — скісна риска /, а не \\)"}
+if(good)ok++;else er.push(`${s.p} → «${s.t}»: href="${v}" — ${d}`)});return{ok,tot:SL.length,errs:er}}
+
+const RN=[r1,r2,r3,r4,r5,r6,r7,r8,r9],CK=[c1,c2,c3,c4,c5,c6,c7,c8,c9];
+
+/* ---------- Підсумок ---------- */
+function gd(S,mx){const x=mx?S/mx:0;return{pc:Math.round(x*100),g:Math.max(1,Math.round(x*12+1e-9))}}
+function calc(){const S=T.reduce((a,t)=>a+Math.max(0,t.best),0),mx=WMX,G=gd(S,mx),E=[];T.forEach((t,i)=>{if(!t.att)E.push(`${i+1}. ${NM[i]}: завдання не виконано (пропущено)`);else t.errs.forEach(e=>E.push(`${i+1}. ${NM[i]}: ${e}`))});return{S,mx,G,E,A:T.reduce((a,t)=>a+t.att,0)}}
+function lines(){const{S,mx,G,E,A}=calc();return["Підсумок: HTML. Гіперпосилання","Учень: "+ME.sn+" "+ME.fn+", клас "+ME.cl,"Дата: "+new Date().toLocaleDateString("uk-UA")+" "+new Date().toLocaleTimeString("uk-UA",{hour:"2-digit",minute:"2-digit"}),"Загальний результат: "+fmt(S)+" з "+mx+" балів","Орієнтовна оцінка: "+G.g+" з 12 ("+fmt(S)+" ÷ "+mx+" × 12; "+G.pc+"%)","Остаточна оцінка вчителя враховуватиме також кількість допущених помилок і виконаних спроб.","",...NM.map((n,i)=>`${i+1}. ${n}: ${T[i].att?fmt(T[i].best)+" з "+fmt(W[i])+" (спроб: "+T[i].att+")":"не виконано"}`),"","Усього спроб: "+A,"Кількість помилок: "+E.length,...E.map(e=>"• "+e)]}
+function sum(){const{S,mx,G,E,A}=calc();$("#m").innerHTML=`<div class="card hero"><h1>🏁 Проєкт здано!</h1><div class="m">Веб-студія «Гіперлінк» · сайт-путівник «Мандри Україною»</div></div><div class="card"><p>👤 <b>${esc(ME.sn)} ${esc(ME.fn)}</b>, ${esc(ME.cl)}</p><p style="font-size:20px;margin:4px 0"><b>${fmt(S)} з ${mx}</b> балів</p><p style="margin:4px 0">Орієнтовна оцінка: <b style="font-size:24px">${G.g}</b> з 12 <span class="m">(${fmt(S)} ÷ ${mx} × 12 = ${fmt(Math.round(S/mx*1200)/100)}; ${G.pc}%)</span></p><p class="m">Остаточна оцінка вчителя враховуватиме також кількість допущених помилок і виконаних спроб.</p>
+<table>${NM.map((n,i)=>`<tr><td>${i+1}. ${n}</td><td style="white-space:nowrap;text-align:right">${T[i].att?fmt(T[i].best)+" / "+fmt(W[i]):'<span class="r">не виконано</span>'}<br><span class="m">спроб: ${T[i].att}</span></td></tr>`).join("")}</table>
+<p><b>Усього спроб: ${A}. Помилок: ${E.length}</b></p>${E.length?`<ul class="er">${E.map(e=>`<li>${esc(e)}</li>`).join("")}</ul>`:'<p class="g">Без помилок! 🎉</p>'}
+<div class="row"><button id="sd" onclick="send(this)">📤 Надіслати результат учителю</button><button class="s" onclick="sv()">💾 Зберегти результат</button></div><div class="f" id="sm"></div></div>`;window.scrollTo(0,0)}
+const wr=(t,n)=>{const o=[];let c="";t.split(" ").forEach(w=>{if((c+" "+w).trim().length>n){o.push(c);c=w}else c=(c+" "+w).trim()});o.push(c);return o};
+function cv(){const L=lines().flatMap(l=>wr(l,80)),c=document.createElement("canvas");c.width=920;c.height=60+L.length*28;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.fillStyle="#4f46e5";x.fillRect(0,0,c.width,8);x.fillStyle="#172033";L.forEach((l,i)=>{x.font=(i==0?"bold 24px":i==4?"bold 19px":"17px")+" Arial";x.fillText(l,30,46+i*28)});return c}
+async function send(b){const{S,mx,G,E,A}=calc(),F={"Прізвище":ME.sn,"Ім'я":ME.fn,"Клас":ME.cl,"Бали":S,"Макс. балів":mx,"Відсоток":G.pc,"Орієнтовна оцінка (12-бальна)":G.g};
+NM.forEach((n,i)=>F[`${i+1}. ${n}`]=T[i].att?fmt(T[i].best)+" з "+fmt(W[i])+" (спроб: "+T[i].att+")":"не виконано");
+F["Усього спроб"]=A;F["Кількість помилок"]=E.length;F["Допущені помилки"]=E.join("\n")||"немає";
+b.disabled=true;$("#sm").textContent="Надсилання…";
+try{await fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",body:JSON.stringify({key:KEY,task:TASK,fields:F,image:{name:"html_links_"+ME.sn+"_"+ME.fn+".png",data:cv().toDataURL("image/png").split(",")[1]}})});$("#sm").textContent="Результат надіслано вчителю ✔"}
+catch(e){b.disabled=false;$("#sm").textContent="Не вдалося надіслати. Перевірте інтернет і спробуйте ще раз."}}
+function sv(){cv().toBlob(bl=>{const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download="html_links_"+(ME.sn+"_"+ME.fn).replace(/[^\p{L}\p{N}_-]+/gu,"_")+".png";document.body.appendChild(a);a.click();a.remove();$("#sm").textContent="Зображення збережено ✔"})}
+R();
+</script></body></html>
